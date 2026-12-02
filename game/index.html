@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terracotta Courtyard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="courtyard-shell">
+    <canvas id="garden-canvas" width="1280" height="720" aria-label="Terracotta Courtyard Garden Canvas"></canvas>
+
+    <header id="top-hud" class="hud-bar">
+      <div class="brand-economy">
+        <div class="title-block">
+          <span class="title-leaf" aria-hidden="true">🌿</span>
+          <div>
+            <h1 class="game-title">Terracotta Courtyard</h1>
+            <p class="game-subtitle">Spring Botanical Almanac</p>
+          </div>
+        </div>
+        <div class="stat-pill gold-pill" id="gold-pill" title="Courtyard Treasury">
+          <span class="pill-label">GOLD</span>
+          <strong class="pill-value" id="gold-amount">0g</strong>
+        </div>
+        <button type="button" class="stat-pill water-pill" id="can-pill" title="Watering Can Reserve — Click Fountain or Press [F] to Refill">
+          <span class="pill-label">CAN</span>
+          <div class="can-meter"><div class="can-fill" id="can-fill-bar"></div></div>
+          <strong class="pill-value" id="can-amount">10/10</strong>
+        </button>
+      </div>
+
+      <section id="season-calendar" class="calendar-panel" aria-label="Season Calendar">
+        <div class="calendar-meta">
+          <div class="season-day-row">
+            <span class="season-badge" id="season-name">SPRING</span>
+            <strong class="day-counter" id="day-counter">DAY 1 / 14</strong>
+          </div>
+          <div class="weather-festival-row">
+            <span class="weather-badge" id="weather-badge">☀ Sunny</span>
+            <span class="festival-countdown" id="festival-countdown">★ Day 7 Festival</span>
+          </div>
+        </div>
+        <div class="calendar-strip" id="calendar-strip"></div>
+      </section>
+
+      <div class="day-actions">
+        <button type="button" class="action-btn secondary-btn" id="harvest-all-btn" title="Harvest all ripe beds [H]">Harvest Ripe</button>
+        <button type="button" class="action-btn primary-btn" id="end-day-btn" title="Close the day & carry soil to tomorrow [Space]">End Day ▸</button>
+      </div>
+    </header>
+
+    <aside id="plot-inspector" class="inspector-card" aria-label="Selected Bed Plot Details"></aside>
+
+    <footer id="inventory-dock" class="inventory-dock" aria-label="Tools, Seed Inventory and Harvest Basket">
+      <section class="dock-section tools-section">
+        <div class="section-header">
+          <span>TOOLS</span>
+          <span class="key-hint">1–4 • F Refill</span>
+        </div>
+        <div class="tool-grid" id="tool-grid"></div>
+      </section>
+
+      <section class="dock-section seeds-section">
+        <div class="section-header">
+          <span>SEED INVENTORY</span>
+          <span class="key-hint">Click to Plant • +Buy if 0</span>
+        </div>
+        <div class="seed-grid" id="seed-grid"></div>
+      </section>
+
+      <section class="dock-section harvest-section">
+        <div class="section-header">
+          <span>HARVEST BASKET</span>
+          <button type="button" class="sell-all-btn" id="sell-all-btn" title="Sell entire harvest basket [S]">Sell All (<span id="basket-total-value">0g</span>)</button>
+        </div>
+        <div class="harvest-grid" id="harvest-grid"></div>
+      </section>
+    </footer>
+
+    <div id="ledger-backdrop" class="ledger-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ledger-title">
+      <div class="ledger-modal" id="ledger-modal"></div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
